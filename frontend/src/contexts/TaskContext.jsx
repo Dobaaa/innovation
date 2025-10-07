@@ -26,6 +26,12 @@ export const TaskProvider = ({ children }) => {
     setLoading(true)
     try {
       const params = { ...filters, ...customFilters }
+      // Remove empty parameters to avoid API issues
+      Object.keys(params).forEach(key => {
+        if (params[key] === '' || params[key] === null || params[key] === undefined) {
+          delete params[key]
+        }
+      })
       const response = await axios.get('/api/tasks', { params })
       setTasks(response.data.data.tasks)
     } catch (error) {

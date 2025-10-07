@@ -24,6 +24,7 @@ const Dashboard = () => {
   const [editingTask, setEditingTask] = useState(null)
 
   useEffect(() => {
+    // Fetch all tasks without any filters initially
     fetchTasks()
     fetchStatistics()
   }, [])
